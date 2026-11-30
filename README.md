@@ -3,8 +3,7 @@
 Atividade Avaliativa (Valor: 3,0 pontos)
 
 **Aluno:** Thiago Henrique de Figueredo dos Santos  
-**Link do GitHub Pages:** [Insira o link do GitHub Pages aqui]
-
+**Link do GitHub Pages:** [https://thiagohenriquedev-ai.github.io/trabalho-final-pwf-/]
 ---
 
 ## Sobre o Projeto
