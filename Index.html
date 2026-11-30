@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFriends Store — Loja de Eletrônicos</title>
+  <!-- Arquivo CSS Externo -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Cabeçalho semântico com título e identidade -->
+  <header id="cabecalho-principal">
+    <div class="container header-flex">
+      <div class="identidade-marca">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <div>
+          <h1 id="titulo-loja">TechFriends Store</h1>
+          <span class="subtitulo-marca">Hardware, Áudio &amp; Mobilidade</span>
+        </div>
+      </div>
+
+      <!-- Menu de navegação com 4 links funcionais -->
+      <nav id="menu-navegacao" aria-label="Menu Principal">
+        <a href="#destaques" class="nav-link">Destaques</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#comparativo" class="nav-link">Ficha Técnica</a>
+        <a href="#atendimento" class="nav-link">Suporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Seção de Destaque -->
+    <section id="destaques" aria-labelledby="titulo-banner">
+      <div>
+        <h2 id="titulo-banner">Tecnologia de Alta Performance</h2>
+        <p>Explore nossa seleção de notebooks, smartphones, periféricos e equipamentos de áudio com garantia oficial e entrega rápida para todo o Brasil.</p>
+      </div>
+      <a href="#catalogo" class="btn btn-primario">Ver Ofertas</a>
+    </section>
+
+    <!-- Leiaute Principal com Flexbox -->
+    <div id="leiaute-principal">
+      <main id="conteudo-central">
+
+        <!-- Seção 1: Catálogo de Produtos (Cartões article com img e alt) -->
+        <section id="catalogo" class="secao-bloco" aria-labelledby="titulo-catalogo">
+          <div class="secao-titulo">
+            <h2 id="titulo-catalogo">Catálogo de Eletrônicos</h2>
+            <span id="contador-produtos">6 produtos disponíveis</span>
+          </div>
+
+          <!-- Filtros com labels associados -->
+          <div class="barra-filtros">
+            <div class="grupo-filtro">
+              <label for="campo-busca">Buscar produto:</label>
+              <input type="text" id="campo-busca" class="campo-controle" placeholder="Ex: Notebook, Fone, Monitor...">
+            </div>
+            <div class="grupo-filtro">
+              <label for="filtro-categoria">Filtrar por categoria:</label>
+              <select id="filtro-categoria" class="campo-controle">
+                <option value="Todas">Todas as categorias</option>
+                <option value="Notebooks">Notebooks</option>
+                <option value="Smartphones">Smartphones</option>
+                <option value="Áudio">Áudio</option>
+                <option value="Periféricos">Periféricos</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cartões renderizados dinamicamente via DOM -->
+          <div id="grade-produtos" class="grade-produtos"></div>
+        </section>
+
+        <!-- Seção 2: Tabela de Informações -->
+        <section id="comparativo" class="secao-bloco" aria-labelledby="titulo-tabela">
+          <div class="secao-titulo">
+            <h2 id="titulo-tabela">Tabela Comparativa de Especificações</h2>
+          </div>
+          <div class="tabela-wrapper">
+            <table id="tabela-especificacoes">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Especificação Principal</th>
+                  <th>Garantia</th>
+                  <th>Preço</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela">
+                <!-- Preenchido via DOM -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Seção 3: Formulário de Atendimento com Botão Limpar -->
+        <section id="atendimento" class="secao-bloco" aria-labelledby="titulo-suporte">
+          <div class="secao-titulo">
+            <h2 id="titulo-suporte">Central de Atendimento e Orçamentos</h2>
+          </div>
+          <form id="form-suporte" novalidate>
+            <div class="form-grupo">
+              <label for="nome-cliente">Nome completo:</label>
+              <input type="text" id="nome-cliente" class="campo-controle" placeholder="Digite seu nome">
+            </div>
+
+            <div class="form-grupo">
+              <label for="email-cliente">E-mail de contato:</label>
+              <input type="email" id="email-cliente" class="campo-controle" placeholder="seuemail@exemplo.com">
+            </div>
+
+            <div class="form-grupo">
+              <label for="assunto-cliente">Assunto:</label>
+              <select id="assunto-cliente" class="campo-controle">
+                <option value="Dúvida sobre produto">Dúvida sobre produto</option>
+                <option value="Orçamento corporativo">Orçamento corporativo</option>
+                <option value="Suporte técnico">Suporte técnico</option>
+              </select>
+            </div>
+
+            <div class="form-grupo">
+              <label for="mensagem-cliente">Mensagem:</label>
+              <textarea id="mensagem-cliente" class="campo-controle" rows="3" placeholder="Descreva sua solicitação..."></textarea>
+            </div>
+
+            <div class="grupo-botoes">
+              <button type="submit" class="btn btn-primario">Enviar Solicitação</button>
+              <button type="button" id="btn-limpar-suporte" class="btn btn-secundario">Limpar</button>
+            </div>
+            <p id="feedback-suporte" class="feedback-msg" role="status"></p>
+          </form>
+        </section>
+
+      </main>
+
+      <!-- Área Lateral (aside) com Carrinho e Simuladores -->
+      <aside id="painel-lateral" aria-label="Carrinho e Simuladores">
+        <!-- Carrinho Interativo -->
+        <section class="secao-bloco" aria-labelledby="titulo-carrinho">
+          <div class="secao-titulo">
+            <h3 id="titulo-carrinho">Carrinho (<span id="qtd-carrinho">0</span>)</h3>
+            <button type="button" id="btn-limpar-carrinho" class="btn btn-secundario">Limpar</button>
+          </div>
+
+          <ul id="lista-carrinho" class="lista-carrinho"></ul>
+
+          <div class="resumo-carrinho">
+            <span>Total:</span>
+            <span id="valor-total-carrinho">R$ 0,00</span>
+          </div>
+
+          <button type="button" id="btn-finalizar" class="btn btn-sucesso">Finalizar Compra</button>
+          <p id="feedback-compra" class="feedback-msg" role="status"></p>
+        </section>
+
+        <!-- Simulador 1: Simulador de Parcelamento -->
+        <section class="secao-bloco" aria-labelledby="titulo-parcelas">
+          <div class="secao-titulo">
+            <h3 id="titulo-parcelas">Simulador de Parcelas</h3>
+          </div>
+          <form id="form-parcelas" novalidate>
+            <div class="form-grupo">
+              <label for="valor-simulacao">Valor da compra (R$):</label>
+              <input type="text" id="valor-simulacao" class="campo-controle" placeholder="Ex: 1500.00">
+            </div>
+            <div class="form-grupo">
+              <label for="qtd-parcelas">Número de parcelas (1 a 12):</label>
+              <input type="number" id="qtd-parcelas" class="campo-controle" min="1" max="12" placeholder="Ex: 6">
+            </div>
+            <div class="grupo-botoes">
+              <button type="submit" class="btn btn-primario">Simular</button>
+              <button type="button" id="btn-limpar-parcelas" class="btn btn-secundario">Limpar</button>
+            </div>
+            <p id="resultado-parcelas" class="feedback-msg" role="status"></p>
+          </form>
+        </section>
+
+        <!-- Simulador 2: Simulador de Frete -->
+        <section class="secao-bloco" aria-labelledby="titulo-frete">
+          <div class="secao-titulo">
+            <h3 id="titulo-frete">Simulador de Frete</h3>
+          </div>
+          <form id="form-frete" novalidate>
+            <div class="form-grupo">
+              <label for="campo-cep">Informe seu CEP (8 dígitos):</label>
+              <input type="text" id="campo-cep" class="campo-controle" maxlength="9" placeholder="00000-000">
+            </div>
+            <div class="grupo-botoes">
+              <button type="submit" class="btn btn-primario">Calcular</button>
+              <button type="button" id="btn-limpar-frete" class="btn btn-secundario">Limpar</button>
+            </div>
+            <p id="resultado-frete" class="feedback-msg" role="status"></p>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Rodapé com identificação do aluno e informações do projeto -->
+  <footer id="rodape-principal">
+    <div class="container footer-flex">
+      <div>
+        <p><strong>TechPulse Store</strong> — Projeto de Desenvolvimento Web Front-End</p>
+        <p>Aplicação desenvolvida com HTML5 Semântico, CSS3 Externo e Manipulação de DOM.</p>
+      </div>
+      <div>
+        <p><strong>Aluno(a):</strong> [Seu Nome Completo Aqui]</p>
+        <p><strong>Disciplina:</strong> Programação Web / Front-End — 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Arquivo JavaScript Externo -->
+  <script src="script.js"></script>
+</body>
+</html>
