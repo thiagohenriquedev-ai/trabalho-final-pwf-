@@ -1,0 +1,579 @@
+/* =========================================================
+   3.2. CSS - Variáveis em :root para cores e espaçamentos
+   ========================================================= */
+:root {
+  /* Cores */
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-secundaria: #0f172a;
+  --cor-destaque: #059669;
+  --cor-fundo: #f1f5f9;
+  --cor-superficie: #ffffff;
+  --cor-zebra: #f8fafc;
+  --cor-hover-linha: #e2e8f0;
+  --cor-borda: #cbd5e1;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #475569;
+  --cor-texto-claro: #ffffff;
+  --cor-erro: #dc2626;
+
+  /* Espaçamentos */
+  --espaco-xs: 0.25rem;
+  --espaco-sm: 0.5rem;
+  --espaco-md: 1rem;
+  --espaco-lg: 1.5rem;
+  --espaco-xl: 2rem;
+
+  /* Bordas e Sombras */
+  --raio-borda: 10px;
+  --sombra-cartao: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --sombra-hover: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+
+/* =========================================================
+   Reset e box-sizing: border-box
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   Seletores agrupados e utilitários de largura
+   ========================================================= */
+h1, h2, h3, h4 {
+  color: var(--cor-secundaria);
+  line-height: 1.25;
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.container {
+  width: 92%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   Cabeçalho e Menu com Flexbox (IDs e Classes)
+   ========================================================= */
+#cabecalho-principal {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-texto-claro);
+  padding: var(--espaco-md) 0;
+  border-bottom: 4px solid var(--cor-primaria);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-md);
+}
+
+.identidade-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+#titulo-loja {
+  color: var(--cor-texto-claro);
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.subtitulo-marca {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  display: block;
+}
+
+#menu-navegacao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.nav-link {
+  color: var(--cor-texto-claro);
+  text-decoration: none;
+  padding: var(--espaco-sm) var(--espaco-md);
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pseudoclasse :hover em links */
+.nav-link:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+/* =========================================================
+   Banner / Destaques
+   ========================================================= */
+#destaques {
+  background: linear-gradient(135deg, var(--cor-secundaria) 0%, #1e3a8a 100%);
+  color: var(--cor-texto-claro);
+  padding: var(--espaco-xl);
+  border-radius: var(--raio-borda);
+  margin: var(--espaco-lg) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-lg);
+}
+
+#destaques h2 {
+  color: var(--cor-texto-claro);
+  font-size: 1.8rem;
+  margin-bottom: var(--espaco-sm);
+}
+
+#destaques p {
+  color: #cbd5e1;
+  max-width: 620px;
+}
+
+/* =========================================================
+   Leiaute Principal com Flexbox (Conteúdo + Aside)
+   ========================================================= */
+#leiaute-principal {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-lg);
+  margin-bottom: var(--espaco-xl);
+}
+
+#conteudo-central {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xl);
+}
+
+#painel-lateral {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+.secao-bloco {
+  background-color: var(--cor-superficie);
+  padding: var(--espaco-lg);
+  border-radius: var(--raio-borda);
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-cartao);
+  min-width: 0;
+}
+
+.secao-titulo {
+  margin-bottom: var(--espaco-md);
+  padding-bottom: var(--espaco-sm);
+  border-bottom: 2px solid var(--cor-fundo);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+}
+
+/* =========================================================
+   Filtros e Cartões de Produtos (Bordas arredondadas e sombras)
+   ========================================================= */
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-lg);
+  align-items: flex-end;
+}
+
+.grupo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  flex: 1;
+  min-width: 180px;
+}
+
+.grade-produtos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-md);
+}
+
+.product-card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-cartao);
+  padding: var(--espaco-md);
+  width: calc(50% - (var(--espaco-md) / 2));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-hover);
+}
+
+.product-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background-color: var(--cor-fundo);
+  border-radius: 6px;
+  margin-bottom: var(--espaco-sm);
+}
+
+.badge-categoria {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: var(--cor-primaria-hover);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: var(--espaco-xs);
+  align-self: flex-start;
+}
+
+.product-title {
+  font-size: 1.05rem;
+  margin-bottom: var(--espaco-xs);
+}
+
+.product-desc {
+  font-size: 0.88rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: var(--espaco-md);
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding-top: var(--espaco-sm);
+  border-top: 1px solid var(--cor-fundo);
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+/* =========================================================
+   Botões e Pseudoclasse :hover
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+.btn-sucesso {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-claro);
+  width: 100%;
+}
+
+.btn-sucesso:hover {
+  background-color: #047857;
+}
+
+.btn-secundario {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+}
+
+.btn-secundario:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-remover {
+  background-color: #fee2e2;
+  color: var(--cor-erro);
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+.btn-remover:hover {
+  background-color: #fecaca;
+}
+
+.grupo-botoes {
+  display: flex;
+  gap: var(--espaco-sm);
+  margin-top: var(--espaco-sm);
+}
+
+.grupo-botoes .btn {
+  flex: 1;
+}
+
+/* =========================================================
+   Tabela de Especificações (Linhas zebradas e :hover)
+   ========================================================= */
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#tabela-especificacoes {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--espaco-sm);
+  font-size: 0.9rem;
+}
+
+#tabela-especificacoes th,
+#tabela-especificacoes td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+#tabela-especificacoes thead th {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-texto-claro);
+}
+
+/* Tabelas com linhas zebradas */
+#tabela-especificacoes tbody tr:nth-child(even) {
+  background-color: var(--cor-zebra);
+}
+
+/* Pseudoclasse :hover nas linhas da tabela */
+#tabela-especificacoes tbody tr:hover {
+  background-color: var(--cor-hover-linha);
+}
+
+/* =========================================================
+   Formulários e Rótulos (label)
+   ========================================================= */
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  margin-bottom: var(--espaco-md);
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--cor-secundaria);
+}
+
+.campo-controle {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.campo-controle:focus {
+  outline: 2px solid var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+/* =========================================================
+   Área Lateral (Carrinho e Simuladores)
+   ========================================================= */
+.lista-carrinho {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-md);
+}
+
+.item-carrinho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-sm);
+  background-color: var(--cor-fundo);
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.resumo-carrinho {
+  border-top: 2px solid var(--cor-fundo);
+  padding-top: var(--espaco-sm);
+  margin-bottom: var(--espaco-md);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.feedback-msg {
+  margin-top: var(--espaco-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 1.25rem;
+  white-space: pre-line;
+}
+
+.feedback-sucesso {
+  color: var(--cor-destaque);
+}
+
+.feedback-erro {
+  color: var(--cor-erro);
+}
+
+/* =========================================================
+   Rodapé
+   ========================================================= */
+#rodape-principal {
+  background-color: var(--cor-secundaria);
+  color: #cbd5e1;
+  padding: var(--espaco-xl) 0;
+  border-top: 4px solid var(--cor-primaria);
+  margin-top: var(--espaco-xl);
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espaco-md);
+}
+
+#rodape-principal strong {
+  color: var(--cor-texto-claro);
+}
+
+/* =========================================================
+   Responsividade com @media (Ponto de quebra: 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .container {
+    width: 94%;
+  }
+
+  #cabecalho-principal {
+    position: static;
+    padding: var(--espaco-sm) 0;
+  }
+
+  .header-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-sm);
+  }
+
+  #menu-navegacao {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--espaco-xs);
+  }
+
+  .nav-link {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  #destaques {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--espaco-md);
+    margin: var(--espaco-md) auto;
+  }
+
+  #destaques h2 {
+    font-size: 1.35rem;
+  }
+
+  #leiaute-principal {
+    flex-direction: column;
+    gap: var(--espaco-md);
+  }
+
+  #conteudo-central,
+  #painel-lateral,
+  .secao-bloco {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: var(--espaco-md);
+  }
+
+  .barra-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grupo-filtro {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .product-card {
+    width: 100%;
+  }
+
+  .grupo-botoes {
+    flex-direction: column;
+  }
+
+  .footer-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-sm);
+  }
+  }
